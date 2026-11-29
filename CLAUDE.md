@@ -1,6 +1,6 @@
 # KnobDeck themes — working rules
 
-Themes (dial overlay + phone counterpart) served to the KnobDeck app through GitHub Releases and the app site's registry (see README.md).
+Themes (overlay + phone counterpart) served to the KnobDeck app through GitHub Releases and the app site's registry (see README.md).
 
 ## Rule 1: a change to a theme bumps its version
 

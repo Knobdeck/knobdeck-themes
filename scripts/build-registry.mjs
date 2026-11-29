@@ -20,7 +20,7 @@ const prev = prevPath && existsSync(prevPath) ? JSON.parse(readFileSync(prevPath
 rmSync("out", { recursive: true, force: true });
 mkdirSync("out");
 
-// The phone files stay out of the dial zip (zip -x patterns).
+// The phone files stay out of the overlay zip (zip -x patterns).
 const PHONE_FILES = ["phone.json", "phone-bg*"];
 const PHONE_IMAGE = /^phone-bg(-[a-z0-9-]+)?\.(jpg|png|webp)$/;
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -85,14 +85,14 @@ const themes = ids.map((id) => {
     return { ...rest, zipUrl, preview, ...(phone ? { phone } : {}) };
   }
   const zip = resolve("out", `${id}.zip`);
-  // The phone files are the phone app's: the dial's zip leaves them out.
+  // The phone files are the phone app's: the overlay's zip leaves them out.
   execFileSync("zip", ["-qr", zip, ".", "-x", ...PHONE_FILES], { cwd: `themes/${id}` });
   return {
     id,
     name: desc.name ?? id,
     author: desc.author ?? "",
     version,
-    // The dial engine the theme needs (2 = slices); apps that run an older one don't offer it.
+    // The overlay engine the theme needs (2 = slices); apps that run an older one don't offer it.
     ...(desc.engineVersion > 1 ? { engine: desc.engineVersion } : {}),
     zipUrl,
     sha256: sha256(readFileSync(zip)),

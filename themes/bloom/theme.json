@@ -3,7 +3,7 @@
   "author": "KnobDeck",
   "license": "CC0-1.0",
   "version": "1.4.0",
-  "description": "Soft petals in pastel colours that shift with their direction around the dial.",
+  "description": "Soft petals in pastel colours that shift with their direction around the overlay.",
   "engineVersion": 1,
   "maxMenuRadius": 180,
   "centerTextWrapWidth": 80,

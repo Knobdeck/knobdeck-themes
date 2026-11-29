@@ -1,5 +1,5 @@
-/* Bloom: Soft petals in pastel colours that shift with their direction around the dial.
-   A KnobDeck dial theme (CC0-1.0). Colours come from theme.json and presets/. */
+/* Bloom: Soft petals in pastel colours that shift with their direction around the overlay.
+   A KnobDeck overlay theme (CC0-1.0). Colours come from theme.json and presets/. */
 
 /* ── Structure: where nodes sit and how big they are in each state ── */
 
@@ -173,7 +173,7 @@
   line-height: 17px;
 }
 
-/* ── Sliders: a dial scale (`sliderStyle: "track"`) ──
+/* ── Sliders: an overlay scale (`sliderStyle: "track"`) ──
    A slider opens as a knob on a plate. Every value it can take is a tick on the scale; the
    engine numbers the round ones (`major`, `data-tick`) and lights the ones up to the value
    (`filled`). */
