@@ -1,9 +1,9 @@
 # knobdeck-themes
 
-Themes for KnobDeck, all original. A theme styles the dial overlay on the PC and the deck of every
+Themes for KnobDeck, all original. A theme styles the overlay on the PC and the deck of every
 phone connected to that PC: the PC picks the theme (Themes in the config window) and tells its phones
 the id; each phone downloads the theme's phone counterpart from the registry itself. The app ships
-three built-ins (**Auto**, **Midnight** and **Daylight**, in `Knobdeck/app/public/dial-themes/`; the phone
+three built-ins (**Auto**, **Midnight** and **Daylight**, in `Knobdeck/app/public/overlay-themes/`; the phone
 app has its own copies); everything here is downloaded from the Themes page.
 
 | Theme | Look | Presets |
@@ -26,7 +26,7 @@ app has its own copies); everything here is downloaded from the Themes page.
 
 - `themes/<id>/`: `theme.json`, `theme.css`, optional `presets/<Name>.json` and assets the CSS links
   relatively (`url("plate.webp")`), plus the phone counterpart `phone.json` and its `phone-bg*.jpg` art
-  (see "Phone themes"; both stay out of the dial zip).
+  (see "Phone themes"; both stay out of the overlay zip).
 - Whole-menu art is a layer on the open center sized past the ring, with `drawChildrenBelow: false` so
   the items sit on top of it.
 - `previews/<id>.gif`: the preview shown in the app before download. It isn't a release asset: the
@@ -40,7 +40,7 @@ until the catalog GitHub App is configured: `CATALOG_APP_ID` variable, `CATALOG_
 
 ## Writing a theme
 
-The dial engine is `Knobdeck/app/src/dial/overlay/` (Kando's theme format, engine version 1).
+The overlay engine is `Knobdeck/app/src/overlay/runtime/` (Kando's theme format, engine version 1).
 
 **theme.json**
 
@@ -49,14 +49,14 @@ The dial engine is `Knobdeck/app/src/dial/overlay/` (Kando's theme format, engin
 | `name`, `author`, `license`, `version`, `description` | Shown in the app. `version` is semver (see CLAUDE.md). |
 | `layers` | One div per layer inside every node, **first = frontmost**. `content`: `"icon"`, `"name"` or `"none"`. |
 | `colors` | Set as `--<name>` custom properties; the CSS reads them. A preset overrides any of them. |
-| `colors.icon-ink` | `#rrggbb`. The colour the host draws every Lucide icon in on the dial and on phone decks (the icon is rendered once by the host, so it cannot follow hover). A preset may override it. Without it the host falls back to `icon-color`, then `text-color`. |
+| `colors.icon-ink` | `#rrggbb`. The colour the host draws every Lucide icon in on the overlay and on phone decks (the icon is rendered once by the host, so it cannot follow hover). A preset may override it. Without it the host falls back to `icon-color`, then `text-color`. |
 | `presets` | Names of `presets/<Name>.json` files (`{"colors": {...}}`). The app offers them as chips. |
 | `centerTextWrapWidth` | Diameter the hovered item's name wraps into. |
 | `drawChildrenBelow`, `drawCenterText`, `drawSelectionWedges`, `drawWedgeSeparators` | Engine switches. |
-| `sliderStyle` | `"track"` (every theme here): a slider opens as a dial scale. Each value stop is a tick: every step of the slider, or every 2nd / 5th / 10th… when that is more than 61, spread over 300°. See the slider hooks below. `"steps"` (default when absent): 16 value items on the ring. |
+| `sliderStyle` | `"track"` (every theme here): a slider opens as an overlay scale. Each value stop is a tick: every step of the slider, or every 2nd / 5th / 10th… when that is more than 61, spread over 300°. See the slider hooks below. `"steps"` (default when absent): 16 value items on the ring. |
 | `dynamicCenter` | Optional `{ childDistance, itemSpacing, childSize, gap, growth, minSize, maxSize, textRatio }` in px, mirroring the theme CSS. When set, a dynamic ring's center starts at `minSize` and grows `growth` px for each px the ring widens past `childDistance` (staying `gap` clear of the items, up to `maxSize`), the engine sets `--dynamic-center-size` on it, and the hovered item's text wraps into `size × textRatio`. |
 | `previewBackground` | CSS background for the preview tool only; the app ignores it. |
-| `slices` | Engine 2 (`engineVersion: 2`): the items are drawn as pieces of one object, cut live to each item's wedge by the dial's slice renderer (`Knobdeck/app/src/dial/overlay/slices.js`, which documents every field). Either material maps (`maps`: albedo / normal / roughness, lit per pixel with a bevel, a sunken field and joint shadows; `halo`) or painted art (`tile` / `tileHover`: one slice for a ring of `tileSpan` degrees, warped to fit). The open center gets `kd-sliced` while it's drawn, so the CSS can fall back to its own item look without it. |
+| `slices` | Engine 2 (`engineVersion: 2`): the items are drawn as pieces of one object, cut live to each item's wedge by the overlay's slice renderer (`Knobdeck/app/src/overlay/runtime/slices.js`, which documents every field). Either material maps (`maps`: albedo / normal / roughness, lit per pixel with a bevel, a sunken field and joint shadows; `halo`) or painted art (`tile` / `tileHover`: one slice for a ring of `tileSpan` degrees, warped to fit). The open center gets `kd-sliced` while it's drawn, so the CSS can fall back to its own item look without it. |
 
 **What the CSS can use**
 
@@ -75,7 +75,7 @@ The dial engine is `Knobdeck/app/src/dial/overlay/` (Kando's theme format, engin
   `<angle>`, so it animates and a layer's `::before` can use it), `--slider-value` (the live
   value as a CSS string, for `content`) and `--slider-readout` (the hovered value, else the live
   one; the engine prints no center text for a scale's stops).
-- The themes here share one "Sliders: a dial scale" block at the end of `theme.css`: ticks are the
+- The themes here share one "Sliders: an overlay scale" block at the end of `theme.css`: ticks are the
   stops' `::before`, numbers their `::after`, the pointer and the readout the slider's `::after` /
   `::before`. A theme only sets the `--scale-*` sizes and colours above it and paints the plate.
   `filled`, `major`, the plate and `--slider-readout` need an app newer than 0.3.2; older ones show plain ticks.
@@ -86,7 +86,7 @@ The dial engine is `Knobdeck/app/src/dial/overlay/` (Kando's theme format, engin
   `--hovered-child-angle`. They're registered as non-inherited, so use them on the layer itself, not
   on a `::before`.
 - Also styled: `.connector`, `.center-text`, `.selection-wedges`, `.wedge-separators .separator`.
-- The dial window is transparent and `backdrop-filter` can't see the desktop behind it, so glass
+- The overlay window is transparent and `backdrop-filter` can't see the desktop behind it, so glass
   looks need enough tint to read on a busy wallpaper. Respect `prefers-reduced-motion`.
 
 ## Phone themes
@@ -131,7 +131,7 @@ background art; only the app's built-ins (Midnight, Daylight) are plain. The art
 
 **Checklist before shipping a theme**
 
-Render it in the real dial engine and look at every state: idle and hovered, an open submenu,
+Render it in the real overlay engine and look at every state: idle and hovered, an open submenu,
 4 / 8 / 12 items, long labels, an open slider (at rest, with a value hovered, and a coarse 0–10 one),
 and every preset (menu and slider). Then make its preview GIF (`previews/<id>.gif`) and write its
 `phone.json`, checked on a phone (or the phone app's web build) with every preset. The maintainers'

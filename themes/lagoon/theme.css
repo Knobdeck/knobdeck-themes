@@ -269,7 +269,7 @@
   }
 }
 
-/* ── Sliders: a dial scale (`sliderStyle: "track"`) ──
+/* ── Sliders: an overlay scale (`sliderStyle: "track"`) ──
    A slider opens as a knob on a plate. Every value it can take is a tick on the scale; the
    engine numbers the round ones (`major`, `data-tick`) and lights the ones up to the value
    (`filled`). */

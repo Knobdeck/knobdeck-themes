@@ -1,5 +1,5 @@
 /* Halo: A quiet dark platter with a watch-face scale: gray slices, crisp edges, and a blue pointer that turns to the item you point at.
-   A KnobDeck dial theme (CC0-1.0). Colours come from theme.json and presets/. */
+   A KnobDeck overlay theme (CC0-1.0). Colours come from theme.json and presets/. */
 /* ── Structure: where nodes sit and how big they are in each state ── */
 
 .menu-node {
@@ -153,7 +153,7 @@
 }
 
 /* ── Look ──
-   The platter and the scale are CSS (presets recolour them); the slices are drawn by the dial's
+   The platter and the scale are CSS (presets recolour them); the slices are drawn by the overlay's
    slice renderer from flat maps (theme.json `slices`). */
 
 .menu-node {
@@ -241,7 +241,7 @@
   line-height: 14px;
 }
 
-/* ── Sliders: a dial scale (`sliderStyle: "track"`) ──
+/* ── Sliders: an overlay scale (`sliderStyle: "track"`) ──
    A slider opens as a knob on a plate. Every value it can take is a tick on the scale; the
    engine numbers the round ones (`major`, `data-tick`) and lights the ones up to the value
    (`filled`). */

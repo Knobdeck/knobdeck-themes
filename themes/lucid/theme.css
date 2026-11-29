@@ -1,5 +1,5 @@
 /* Lucid: Liquid glass: clear panels with bright rims on a faint smoked disc, the one you point at filling with light.
-   A KnobDeck dial theme (CC0-1.0). Colours come from theme.json and presets/. */
+   A KnobDeck overlay theme (CC0-1.0). Colours come from theme.json and presets/. */
 /* ── Structure: where nodes sit and how big they are in each state ── */
 
 .menu-node {
@@ -214,7 +214,7 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
-/* ── Sliders: a dial scale (`sliderStyle: "track"`) ──
+/* ── Sliders: an overlay scale (`sliderStyle: "track"`) ──
    A slider opens as a knob on a plate. Every value it can take is a tick on the scale; the
    engine numbers the round ones (`major`, `data-tick`) and lights the ones up to the value
    (`filled`). */
